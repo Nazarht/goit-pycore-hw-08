@@ -3,10 +3,10 @@ import traceback
 
 from app.utils import parse_input
 from app.handlers import handlers
-from app.states import AddressBook
+from app.memory import load_data, save_data
 
 def main():
-    contacts = AddressBook()
+    contacts = load_data()
 
     while True:
         try:
@@ -23,6 +23,7 @@ def main():
 
         if command in ("exit", "close"):
             print("Good bye!")
+            save_data(contacts)
             break
 
         handler = handlers.get(command, None)

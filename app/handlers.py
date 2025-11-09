@@ -1,7 +1,7 @@
 from collections import defaultdict
 
-from decorators import input_error
-from states import AddressBook
+from .decorators import input_error
+from .states import AddressBook
 
 
 def hello(_: list[str], __: AddressBook) -> None:
