@@ -5,6 +5,7 @@ from app.utils import parse_input
 from app.handlers import handlers
 from app.memory import load_data, save_data
 
+
 def main():
     contacts = load_data()
 

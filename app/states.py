@@ -23,9 +23,10 @@ class Phone(Field):
             raise ValueError("Phone number must be 10 digits")
         if not value.isdigit():
             raise ValueError("Phone number must contain only digits")
-        
+
         super().__init__(value)
-        
+
+
 class Birthday(Field):
     def __init__(self, value):
         try:
@@ -88,15 +89,17 @@ class AddressBook(UserDict):
         today = datetime.today()
         upcoming_birthdays = []
         for record in self.data.values():
+            if record.birthday is None:
+                continue
             user_birthday = record.birthday.value
-            
+
             # if birthday is today or in the next 7 days, return the birthday of the current year
             # else return the birthday of the next year
             closest_birthday = \
                 user_birthday.replace(year=today.year) \
                 if today - user_birthday.replace(year=today.year) <= timedelta(days=7) and user_birthday.replace(year=today.year) > today\
                 else user_birthday.replace(year=today.year + 1)
-    
+
             # check if the closest birthday is in the next 7 days
             if (
                 closest_birthday - today <= timedelta(days=7)
@@ -105,7 +108,7 @@ class AddressBook(UserDict):
                     closest_birthday += timedelta(
                         days=(2 if closest_birthday.weekday() == 5 else 1)
                     )
-    
+
                 upcoming_birthdays.append(
                     (record.name.value, closest_birthday.strftime("%Y.%m.%d"))
                 )
